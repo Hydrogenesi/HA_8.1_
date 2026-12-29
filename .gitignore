@@ -145,3 +145,6 @@ Thumbs.db
 # !references/crds_context.txt # CRDS context used for reduction
 # !notebooks/reduction.ipynb   # Pipeline walkthrough notebook
 # !config/jwst_pipeline.cfg    # Custom pipeline config
+
+# Build outputs and editor backups
+*.egg-info/
