@@ -1,4 +1,4 @@
-name: NodeJS with Webpack
+name: Node.js CLI
 
 on:
   push:
@@ -22,7 +22,11 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
 
-    - name: Build
+    - name: Check CLI
+      working-directory: cli
       run: |
-        npm install
-        npx webpack
+        node --check ha8-engine.js
+        node ha8-engine.js list
+        for plate in {1..7}; do
+          node ha8-engine.js show "$plate" > /dev/null
+        done
